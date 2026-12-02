@@ -1,0 +1,42 @@
+
+# Build output
+/bin/
+/build/
+/dist/
+
+# Runtime binaries and data
+/runtime/
+/data/
+/instances/
+
+# Android images
+*.img
+*.qcow2
+*.apk
+*.tar.gz
+*.deb
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.swp
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Private keys
+*.pem
+*.key
+*.p12
+*.keystore
+*.jks
+adbkey
+adbkey.pub

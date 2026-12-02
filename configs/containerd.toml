@@ -1,0 +1,16 @@
+
+version = 3
+
+root = "/var/lib/droidengine/containerd"
+state = "/run/droidengine-runtime"
+
+disabled_plugins = [
+    "io.containerd.grpc.v1.cri",
+    "io.containerd.cri.v1.images",
+    "io.containerd.cri.v1.runtime"
+]
+
+[grpc]
+    address = "/run/droidengine-runtime/containerd.sock"
+    uid = 0
+    gid = 0
