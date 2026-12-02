@@ -8,6 +8,7 @@ import (
 
 	"github.com/aryasatyan666/DroidEngine/internal/api"
 	"github.com/aryasatyan666/DroidEngine/internal/system"
+	"github.com/aryasatyan666/DroidEngine/internal/updater"
 )
 
 const Version = "0.0.1-dev"
@@ -141,6 +142,33 @@ func main() {
 
 		writer.Flush()
 
+	// GitHub API integration
+	case "update":
+		if len(os.Args) != 3 || os.Args[2] != "check" {
+			fmt.Println("Usage: droidengine update check")
+			os.Exit(1)
+		}
+
+		fmt.Println("Checking GitHub for updates...")
+
+		tags, err := updater.FetchTags()
+		if err != nil {
+			fail(err)
+		}
+
+		fmt.Println("[OK] Connected to GitHub API")
+		fmt.Println("Current version:", Version)
+
+		if len(tags) == 0 {
+			fmt.Println("No versions found.")
+			return
+		}
+
+		fmt.Println("Available versions:")
+		for _, tag := range tags {
+			fmt.Println(" -", tag.Name)
+		}
+
 	case "help", "--help":
 		showHelp()
 
@@ -170,5 +198,6 @@ func showHelp() {
 	fmt.Println("  config <name>  Configure CPU and RAM")
 	fmt.Println("  delete <name>  Delete instance")
 	fmt.Println("  list, ls       List all instances")
+	fmt.Println("  update check   Check for updates")
 	fmt.Println("  help           Show available commands")
 }

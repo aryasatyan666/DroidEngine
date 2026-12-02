@@ -28,6 +28,8 @@ This project is currently under active development.
 - Virtual networking and NAT
 - Internet and DNS connectivity
 - APK installation
+- GitHub REST API integration
+- Version checking via CLI
 
 ## Planned Features
 
@@ -88,6 +90,17 @@ This project is currently under active development.
 - Lightweight and customizable
 - Simple installation
 - No terminal required for end users
+
+## GitHub API Integration
+
+DroidEngine uses the GitHub REST API to retrieve available
+version tags from its public repository.
+
+To check available versions:
+
+go run ./cmd/droidengine update check
+
+No authentication token is required.
 
 ## License
 
